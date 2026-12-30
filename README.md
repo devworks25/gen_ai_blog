@@ -104,6 +104,7 @@ fastapi_blog_ui/
     │   ├── BlogPostCard/    One post in the list
     │   ├── CommentCard/     One comment
     │   ├── CommentSection/  The comments below a post
+    │   ├── ChatWindow/      The chat with the AI agent, and the changes to approve
     │   └── StatusMessage/   Loading, error, success and empty states
     ├── pages/               One folder for each page
     │   ├── HomePage/            List, search and page numbers
@@ -118,6 +119,7 @@ fastapi_blog_ui/
     │   ├── apiClient.ts         Sends requests and reads errors
     │   ├── blogPostService.ts   Read, write, approve and delete posts
     │   ├── commentService.ts    Read, write, approve and delete comments
+    │   ├── chatAgentService.ts  Messages to the AI agent, and decisions
     │   ├── authService.ts       All logins and the saved session
     │   └── oktaFormService.ts   Shows Okta's sign-up form
     ├── hooks/
@@ -189,6 +191,8 @@ A slug is the readable, unique part of an address, such as `my-first-post`. Read
 | POST | `/auth/user/signup` | Start a sign-up for Okta's form | No |
 | GET | `/auth/agent/login`, `/auth/agent/callback` | Agent Login with Okta | No |
 | GET | `/auth/admin/login`, `/auth/admin/callback` | Post Moderator Login with Okta | No |
+| POST | `/api/v1/chat-agent/messages` | Send a message to the AI agent | User |
+| POST | `/api/v1/chat-agent/decision` | Approve or cancel a change that the agent proposed | User |
 
 The search looks in the title, the summary and the content.
 
@@ -254,6 +258,12 @@ Every error has the same format. `details` is only there when a field is invalid
   }
 }
 ```
+
+## The chat window
+
+Signed-in users and agents see the button **Ask the assistant** on every page. The AI can find and read posts, write a post, add a comment and delete the person's own posts. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `chat-agent` addresses above. The backend's agent then uses the blog through the MCP gateway. The backend's `doc/chat-agent.md` explains the setup.
+
+Pictures in the chat are shown as text, because loading one could send private text to another website.
 
 ## How signing in works
 

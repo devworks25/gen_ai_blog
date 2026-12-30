@@ -1,0 +1,172 @@
+@use '../../styles' as *;
+
+$window-shadow: 0 0.5rem 2rem rgba($color-text, 0.18);
+
+.openButton {
+  @include button;
+  position: fixed;
+  right: $space-medium;
+  bottom: $space-medium;
+  z-index: 1;
+  box-shadow: $window-shadow;
+}
+
+// On phones, the chat covers the page. On larger screens, it sits in the corner.
+.window {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: $color-surface;
+
+  @include from-tablet {
+    inset: auto $space-medium $space-medium auto;
+    width: 26rem;
+    height: min(40rem, calc(100dvh - 2 * #{$space-medium}));
+    border: 1px solid $color-line;
+    border-radius: $border-radius;
+    box-shadow: $window-shadow;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $space-medium;
+  padding: $space-small $space-medium;
+  border-bottom: 1px solid $color-line;
+
+  h2 {
+    margin-right: auto;
+    font-size: 1.15rem;
+  }
+
+  button {
+    padding: $space-small 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: $color-accent;
+    cursor: pointer;
+  }
+}
+
+.entries {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-medium;
+  overflow-wrap: anywhere;
+
+  > * + * {
+    margin-top: $space-medium;
+  }
+}
+
+.note {
+  color: $color-text-muted;
+}
+
+.person {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: $space-small $space-medium;
+  border-radius: $border-radius;
+  background: $color-accent-light;
+  white-space: pre-wrap;
+}
+
+// Markdown creates these elements itself, so they can't have class names of their own.
+.agent,
+.preview {
+  > * + * {
+    margin-top: $space-small;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  ul,
+  ol {
+    padding-left: $space-medium;
+  }
+
+  pre {
+    overflow-x: auto;
+  }
+
+  code {
+    font: 0.875em/1.5 $font-code;
+  }
+}
+
+.proposal {
+  padding: $space-medium;
+  border: 1px solid $color-field-line;
+  border-radius: $border-radius;
+
+  > * + * {
+    margin-top: $space-small;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+}
+
+.postTitle {
+  font-weight: 600;
+}
+
+.preview {
+  overflow-y: auto;
+  max-height: 16rem;
+  padding: $space-small;
+  background: $color-page;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $space-small;
+
+  button {
+    @include button-outline;
+  }
+
+  .approve {
+    @include button;
+  }
+
+  .delete {
+    @include button($color-danger);
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: $space-small;
+  padding: $space-medium;
+  border-top: 1px solid $color-line;
+
+  label {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  textarea {
+    @include text-field;
+    resize: none;
+  }
+
+  button {
+    @include button;
+    align-self: end;
+  }
+}

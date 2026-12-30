@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
+import { ChatWindow } from './components/ChatWindow/ChatWindow';
 import { NavigationBar } from './components/NavigationBar/NavigationBar';
+import { useAuth } from './hooks/useAuth';
 import { BlogPostDetailPage } from './pages/BlogPostDetailPage/BlogPostDetailPage';
 import { BlogPostFormPage } from './pages/BlogPostFormPage/BlogPostFormPage';
 import { CommentReviewPage } from './pages/CommentReviewPage/CommentReviewPage';
@@ -11,12 +14,16 @@ import { SignUpPage } from './pages/SignUpPage/SignUpPage';
 
 export function App() {
   const { pathname, search } = useLocation();
+  const { userSession } = useAuth();
+  // Counts the agent's changes, so that the list of own posts loads again after each one.
+  const [agentChanges, setAgentChanges] = useState(0);
+  const listVersion = pathname === '/manage-posts' ? agentChanges : 0;
 
   return (
     <>
       <NavigationBar />
       {/* The key gives every address a fresh page, so no old text or messages stay behind. */}
-      <main key={pathname + search}>
+      <main key={pathname + search + listVersion}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/posts/new" element={<BlogPostFormPage />} />
@@ -32,6 +39,14 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      {/* The key starts a new chat after another sign-in, so nobody sees an old conversation. */}
+      {userSession && (
+        <ChatWindow
+          key={userSession.accessToken}
+          accessToken={userSession.accessToken}
+          onBlogChange={() => setAgentChanges((current) => current + 1)}
+        />
+      )}
     </>
   );
 }
