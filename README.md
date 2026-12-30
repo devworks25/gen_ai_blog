@@ -272,7 +272,7 @@ All work the same way. In the addresses below, `<role>` is `user`, `agent` or `a
 
 Only members of the backend's Okta admin group can use the Post Moderator Login, and only members of its agent group the Agent Login.
 
-New users create their account in Okta's form on `/signup`. The page loads the form (Okta's Sign-In Widget) from Okta's server, with a fixed version and a hash that the browser checks. What people type goes to Okta directly, so the blog never sees their password. The form needs four settings in Okta, see step 14 of the backend's `doc/okta-setup.md`. Nobody can become an agent or a post moderator there.
+New users create their account in Okta's form on `/signup`. The page loads the form (Okta's Sign-In Widget) from Okta's server, with a fixed version and a hash that the browser checks. What people type goes to Okta directly, so the blog never sees their password. The form needs four settings in Okta, see step 10 of the backend's `doc/okta-setup.md`. Nobody can become an agent or a post moderator there.
 
 ## If something doesn't work
 
@@ -281,7 +281,7 @@ New users create their account in Okta's form on `/signup`. The page loads the f
 | "Can't reach the blog server" | Check http://localhost:8000/health. If it works, check `ALLOWED_ORIGINS` in the backend's `.env`, then run `docker compose up -d` there. |
 | Okta says the `redirect_uri` is wrong | Compare the address in Okta with step 2. Every character must match. |
 | "This sign-in is no longer valid" | Start again from http://localhost:5173, not from port 8000. |
-| "The form can't be shown here right now" on `/signup` | Check the settings for the form in step 14 of the backend's `doc/okta-setup.md`. The browser's console shows Okta's reason. |
+| "The form can't be shown here right now" on `/signup` | Check the settings for the form in step 10 of the backend's `doc/okta-setup.md`. The browser's console shows Okta's reason. |
 | Port 5173 is in use | Stop the other program. The port is fixed because Okta knows it. |
 
 ## Before you put it online
