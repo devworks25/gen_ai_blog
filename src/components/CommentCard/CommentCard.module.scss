@@ -1,0 +1,40 @@
+@use '../../styles' as *;
+
+.card {
+  padding-block: $space-medium;
+  border-bottom: 1px solid $color-line;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 $space-medium;
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+
+  span,
+  time {
+    color: $color-text-muted;
+  }
+}
+
+.text {
+  margin-top: $space-small;
+  // Keeps the line breaks that the writer typed.
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-small;
+  margin-top: $space-small;
+
+  button {
+    @include button-outline;
+  }
+}

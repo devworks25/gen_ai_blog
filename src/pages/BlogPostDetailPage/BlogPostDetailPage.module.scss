@@ -1,0 +1,126 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container($width-article);
+  padding-block: $space-large $space-extra-large;
+}
+
+.title {
+  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  letter-spacing: -0.02em;
+}
+
+.summary {
+  margin-top: $space-medium;
+  font: italic 1.25rem/1.5 $font-reading;
+  color: $color-text-muted;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 $space-medium;
+  margin-top: $space-medium;
+  color: $color-text-muted;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-small;
+  margin-top: $space-medium;
+
+  a {
+    @include button-outline;
+  }
+
+  button {
+    @include button-outline($color-danger);
+  }
+
+  .approve {
+    @include button;
+  }
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  margin-top: $space-large;
+  border-radius: $border-radius;
+}
+
+// Markdown creates these elements itself, so they can't have class names of their own.
+.content {
+  margin-top: $space-large;
+  font: 1.125rem/1.7 $font-reading;
+  overflow-wrap: break-word;
+
+  > * + * {
+    margin-top: $space-medium;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-top: $space-large;
+    font-size: 1.4rem;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: $space-medium;
+    border: 1px solid $color-line;
+    border-radius: $border-radius;
+    background: $color-surface;
+  }
+
+  code {
+    font: 0.875em/1.5 $font-code;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding-left: $space-medium;
+    border-left: 3px solid $color-accent;
+    font-style: italic;
+  }
+}
+
+.dialog {
+  width: min(26rem, calc(100% - 2rem));
+  padding: $space-large;
+  border: 0;
+  border-radius: $border-radius;
+  background: $color-surface;
+  color: $color-text;
+
+  &::backdrop {
+    background: rgba($color-text, 0.5);
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin-top: $space-small;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dialogButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $space-small;
+  margin-top: $space-large;
+
+  button {
+    @include button-outline;
+  }
+
+  .confirmDelete {
+    @include button($color-danger);
+  }
+}

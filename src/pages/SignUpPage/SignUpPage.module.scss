@@ -1,0 +1,41 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container($width-form);
+  padding-block: $space-large $space-extra-large;
+}
+
+.hint {
+  margin-top: $space-small;
+  color: $color-text-muted;
+}
+
+.form {
+  display: grid;
+  gap: $space-medium;
+  margin-top: $space-large;
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  input {
+    @include text-field;
+    display: block;
+
+    &[aria-invalid='true'] {
+      border-color: $color-danger;
+    }
+  }
+}
+
+.fieldError {
+  color: $color-danger;
+}
+
+.mainButton {
+  @include button;
+  justify-self: start;
+}

@@ -1,0 +1,10 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container($width-article);
+  padding-block: $space-large;
+}
+
+.retryButton {
+  @include button;
+}

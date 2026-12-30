@@ -1,0 +1,31 @@
+// Colors
+$color-page: #f7f9f8;
+$color-surface: #ffffff;
+$color-text: #15231f;
+$color-text-muted: #53645e;
+$color-line: #d3dcd8;
+$color-field-line: #7f908a;
+$color-accent: #0a6b5c;
+$color-accent-dark: #074a40;
+$color-accent-light: #e2efeb;
+$color-danger: #a32222;
+$color-danger-light: #fbe9e8;
+
+// Fonts
+$font-interface: 'Instrument Sans Variable', system-ui, sans-serif;
+$font-reading: 'Literata Variable', Georgia, serif;
+$font-code: ui-monospace, Menlo, Consolas, monospace;
+
+// Spacing
+$space-small: 0.625rem;
+$space-medium: 1.25rem;
+$space-large: 2rem;
+$space-extra-large: 3rem;
+
+$border-radius: 0.375rem;
+
+// Widths
+$width-page: 68rem;
+$width-article: 44rem;
+$width-form: 30rem;
+$breakpoint-tablet: 48rem;

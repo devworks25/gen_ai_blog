@@ -1,0 +1,49 @@
+@use '../../styles' as *;
+
+.header {
+  @include page-container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 $space-large;
+  padding-block: $space-small;
+}
+
+.blogName {
+  display: flex;
+  align-items: center;
+  gap: $space-small;
+  padding-block: $space-small;
+  font-family: $font-reading;
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: $color-text;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 $space-medium;
+
+  a,
+  button {
+    padding: $space-small 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: $color-text;
+    text-decoration: none;
+    cursor: pointer;
+
+    // React Router adds aria-current to the link of the current page.
+    &:hover,
+    &[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-color: $color-accent;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.35em;
+    }
+  }
+}

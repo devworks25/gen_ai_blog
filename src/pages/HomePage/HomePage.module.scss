@@ -1,0 +1,48 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container;
+  padding-block: $space-medium $space-extra-large;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-medium;
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
+
+.search {
+  display: flex;
+  gap: $space-small;
+  width: 100%;
+
+  @include from-tablet {
+    width: 22rem;
+  }
+
+  input {
+    @include text-field;
+  }
+
+  button {
+    @include button;
+  }
+}
+
+.clearSearch {
+  display: inline-block;
+  margin-top: $space-medium;
+}
+
+.pagination {
+  display: flex;
+  gap: $space-medium;
+  margin-top: $space-large;
+  color: $color-text-muted;
+}

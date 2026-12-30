@@ -1,0 +1,22 @@
+@use '../../styles' as *;
+
+.message {
+  margin-block: $space-medium;
+  padding: $space-medium;
+  border-radius: $border-radius;
+}
+
+.loading,
+.empty {
+  padding-inline: 0;
+  color: $color-text-muted;
+}
+
+.success {
+  background: $color-accent-light;
+}
+
+.error {
+  background: $color-danger-light;
+  color: $color-danger;
+}

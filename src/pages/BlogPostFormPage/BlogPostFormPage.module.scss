@@ -1,0 +1,66 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container($width-article);
+  padding-block: $space-large $space-extra-large;
+}
+
+.hint {
+  margin-top: $space-medium;
+  color: $color-text-muted;
+}
+
+.form {
+  display: grid;
+  gap: $space-medium;
+  margin-top: $space-large;
+
+  label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    @include text-field;
+    display: block;
+
+    &[aria-invalid='true'] {
+      border-color: $color-danger;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.fieldHint {
+  margin-top: 0.35rem;
+  color: $color-text-muted;
+}
+
+.coverPreview {
+  margin-bottom: $space-small;
+
+  img {
+    display: block;
+    max-height: 16rem;
+    margin-bottom: $space-small;
+    border-radius: $border-radius;
+  }
+
+  button {
+    @include button-outline($color-danger);
+  }
+}
+
+.fieldError {
+  color: $color-danger;
+}
+
+.mainButton {
+  @include button;
+  justify-self: start;
+}

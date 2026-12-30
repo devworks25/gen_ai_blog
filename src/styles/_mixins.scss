@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+// Phones come first. Use this for changes on tablets and larger screens.
+@mixin from-tablet {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin page-container($max-width: $width-page) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $space-medium;
+}
+
+// $color is the color of the button, for example $color-danger.
+@mixin button($color: $color-accent) {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: $space-small $space-medium;
+  border: 1px solid $color;
+  border-radius: $border-radius;
+  background: $color;
+  font: 600 1rem/1.4 $font-interface;
+  color: $color-surface;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.12);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+@mixin button-outline($color: $color-accent) {
+  @include button($color);
+  background: transparent;
+  color: $color;
+}
+
+@mixin text-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: $space-small;
+  border: 1px solid $color-field-line;
+  border-radius: $border-radius;
+  background: $color-surface;
+  font: inherit;
+  color: $color-text;
+}

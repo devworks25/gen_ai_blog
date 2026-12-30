@@ -1,0 +1,13 @@
+@use '../../styles' as *;
+
+.page {
+  @include page-container($width-article);
+  padding-block: $space-large $space-extra-large;
+}
+
+.pagination {
+  display: flex;
+  gap: $space-medium;
+  margin-top: $space-large;
+  color: $color-text-muted;
+}

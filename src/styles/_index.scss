@@ -1,0 +1,3 @@
+// Lets every SCSS module load both files with one line: @use '../../styles' as *;
+@forward 'variables';
+@forward 'mixins';

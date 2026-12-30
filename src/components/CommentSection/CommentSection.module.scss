@@ -1,0 +1,31 @@
+@use '../../styles' as *;
+
+.section {
+  margin-top: $space-extra-large;
+  padding-top: $space-large;
+  border-top: 1px solid $color-line;
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+.form {
+  display: grid;
+  justify-items: start;
+  gap: $space-small;
+  margin-top: $space-large;
+
+  label {
+    font-weight: 600;
+  }
+
+  textarea {
+    @include text-field;
+    resize: vertical;
+  }
+
+  button {
+    @include button;
+  }
+}

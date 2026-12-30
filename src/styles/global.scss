@@ -1,0 +1,49 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $color-page;
+  font: 1rem/1.6 $font-interface;
+  color: $color-text;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-reading;
+  font-weight: 620;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: $color-accent;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    color: $color-accent-dark;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid $color-accent;
+  outline-offset: 2px;
+}
