@@ -24,7 +24,10 @@ export default defineConfig(({ mode }) => {
       // the React dev server. All other requests go to FastAPI directly.
       proxy: {
         '/auth/user/login': apiBaseUrl,
+        '/auth/user/signup': apiBaseUrl,
         '/auth/user/callback': callbackProxy,
+        '/auth/agent/login': apiBaseUrl,
+        '/auth/agent/callback': callbackProxy,
         '/auth/admin/login': apiBaseUrl,
         '/auth/admin/callback': callbackProxy,
       },

@@ -3,9 +3,9 @@ import { clearSession, loadSession, saveSession } from '../services/authService'
 import type { SessionInterface } from '../types/auth.types';
 
 interface AuthContextInterface {
-  /** The signed-in person, from either login. null means that nobody is signed in. */
+  /** The signed-in person, from any login. null means that nobody is signed in. */
   session: SessionInterface | null;
-  /** The same session, but only for a user. Users write posts and comments. */
+  /** The same session, but only for a user or an agent. Both write posts and comments. */
   userSession: SessionInterface | null;
   /** The same session, but only for a post moderator, who approves them. */
   adminSession: SessionInterface | null;
@@ -18,7 +18,7 @@ export const AuthContext = createContext<AuthContextInterface | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(loadSession);
-  const userSession = session?.role === 'user' ? session : null;
+  const userSession = session !== null && session.role !== 'admin' ? session : null;
   const adminSession = session?.role === 'admin' ? session : null;
 
   function signIn(newSession: SessionInterface) {

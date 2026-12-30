@@ -27,6 +27,7 @@ export function App() {
           <Route path="/comments" element={<CommentReviewPage />} />
           <Route path="/signup" element={<SignUpPage />} />
           <Route path="/auth/user/callback" element={<SignInCallbackPage loginRole="user" />} />
+          <Route path="/auth/agent/callback" element={<SignInCallbackPage loginRole="agent" />} />
           <Route path="/auth/admin/callback" element={<SignInCallbackPage loginRole="admin" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

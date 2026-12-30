@@ -1,7 +1,14 @@
 import { Link, NavLink } from 'react-router';
 import { useAuth } from '../../hooks/useAuth';
 import { startSignIn } from '../../services/authService';
+import type { LoginRoleType } from '../../types/auth.types';
 import styles from './NavigationBar.module.scss';
+
+const ROLE_NAMES: Record<LoginRoleType, string> = {
+  user: 'User',
+  agent: 'Agent',
+  admin: 'Post Moderator',
+};
 
 export function NavigationBar() {
   const { session, adminSession, signOut } = useAuth();
@@ -25,13 +32,16 @@ export function NavigationBar() {
         {adminSession && <NavLink to="/comments">Comments to approve</NavLink>}
         {session ? (
           <button type="button" onClick={signOut}>
-            Sign out ({adminSession ? 'Post Moderator' : 'User'})
+            Sign out ({ROLE_NAMES[session.role]})
           </button>
         ) : (
           <>
             <NavLink to="/signup">Sign up</NavLink>
             <button type="button" onClick={() => startSignIn('user')}>
               User Login
+            </button>
+            <button type="button" onClick={() => startSignIn('agent')}>
+              Agent Login
             </button>
             <button type="button" onClick={() => startSignIn('admin')}>
               Post Moderator Login
