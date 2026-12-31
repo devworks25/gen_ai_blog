@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { getErrorMessage } from '../../services/apiClient';
-import { decideAgentProposal, sendAgentMessage } from '../../services/chatAgentService';
+import {
+  decideAgentProposal,
+  forgetOpenChat,
+  sendAgentMessage,
+  shouldOpenChat,
+} from '../../services/chatAgentService';
 import type { AgentAnswerInterface, AgentProposalInterface } from '../../types/chatAgent.types';
 import { StatusMessage } from '../StatusMessage/StatusMessage';
 import { ProposalCard } from './ProposalCard';
@@ -22,7 +27,7 @@ interface ChatWindowProps {
 
 /** The chat with the agent, in the corner of every page. It stays open between pages. */
 export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(shouldOpenChat);
   const [entries, setEntries] = useState<ChatEntryInterface[]>([]);
   const [messageText, setMessageText] = useState('');
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -30,6 +35,9 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
   const [isBusy, setIsBusy] = useState(false);
   const messageField = useRef<HTMLTextAreaElement>(null);
   const endOfChat = useRef<HTMLDivElement>(null);
+
+  // Only the first page after the sign-in opens the chat by itself.
+  useEffect(forgetOpenChat, []);
 
   useEffect(() => {
     if (isOpen) {

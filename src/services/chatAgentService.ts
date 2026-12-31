@@ -4,6 +4,21 @@
 import type { AgentAnswerInterface } from '../types/chatAgent.types';
 import { sendApiRequest } from './apiClient';
 
+const OPEN_CHAT_KEY = 'blog-open-chat';
+
+/** Signing in leaves the website. This remembers to open the chat again afterwards. */
+export function rememberOpenChat(): void {
+  sessionStorage.setItem(OPEN_CHAT_KEY, 'true');
+}
+
+export function shouldOpenChat(): boolean {
+  return sessionStorage.getItem(OPEN_CHAT_KEY) !== null;
+}
+
+export function forgetOpenChat(): void {
+  sessionStorage.removeItem(OPEN_CHAT_KEY);
+}
+
 export function sendAgentMessage(
   text: string,
   sessionId: string | null,
