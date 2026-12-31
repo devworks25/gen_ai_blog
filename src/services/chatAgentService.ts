@@ -22,12 +22,12 @@ export function forgetOpenChat(): void {
 export function sendAgentMessage(
   text: string,
   sessionId: string | null,
-  accessToken: string,
+  accessToken: string | null,
 ): Promise<AgentAnswerInterface> {
   return sendJsonRequest('/agents/messages', {
     method: 'POST',
     body: { text, session_id: sessionId },
-    accessToken,
+    accessToken: accessToken ?? undefined,
   });
 }
 

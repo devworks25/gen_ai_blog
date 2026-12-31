@@ -281,7 +281,7 @@ Every error has the same format. `details` is only there when a field is invalid
 
 ## The chat window
 
-Everyone sees the button **Ask the assistant** on every page. Users and agents can chat after signing in; for others, it explains how to sign in. The AI can find and read posts, write a post, add a comment and delete the person's own posts. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `/agents` addresses above. The web server passes them on to the `fast_api_blog_mcp` project at port 8100, where the AI agents use the blog through the MCP tools. Its `docs/chat-agents.md` explains the setup.
+Everyone sees the button **Ask the assistant** on every page. Anyone can ask about the policies and the published posts without signing in, up to the limits set in the `fast_api_blog_mcp` project. Post moderators ask as visitors, too. After signing in, users and agents can also let the AI write a post, add a comment and delete their own posts. A visitor who asks for that gets a login button. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `/agents` addresses above. The web server passes them on to the `fast_api_blog_mcp` project at port 8100, where the AI agents use the blog through the MCP tools. Its `docs/chat-agents.md` explains the setup.
 
 Pictures in the chat are shown as text, because loading one could send private text to another website.
 

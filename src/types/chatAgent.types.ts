@@ -24,4 +24,6 @@ export interface AgentAnswerInterface {
   reply: string;
   proposal: AgentProposalInterface | null;
   outcome: AgentOutcomeInterface | null;
+  /** A visitor asked for a change, which needs a sign-in. */
+  needs_sign_in: boolean;
 }

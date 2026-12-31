@@ -8,6 +8,7 @@ import {
 } from '../../services/chatAgentService';
 import type { AgentAnswerInterface, AgentProposalInterface } from '../../types/chatAgent.types';
 import { StatusMessage } from '../StatusMessage/StatusMessage';
+import { ChatSignIn } from './ChatSignIn';
 import { ProposalCard } from './ProposalCard';
 import { SafeMarkdown } from './SafeMarkdown';
 import styles from './ChatWindow.module.scss';
@@ -20,7 +21,8 @@ interface ChatEntryInterface {
 }
 
 interface ChatWindowProps {
-  accessToken: string;
+  /** Null for a visitor, who can ask questions but not change anything. */
+  accessToken: string | null;
   /** Called after the agent changed something, so that the page can show it. */
   onBlogChange: () => void;
 }
@@ -32,6 +34,7 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
   const [messageText, setMessageText] = useState('');
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [proposal, setProposal] = useState<AgentProposalInterface | null>(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const messageField = useRef<HTMLTextAreaElement>(null);
   const endOfChat = useRef<HTMLDivElement>(null);
@@ -48,14 +51,16 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
   // Keep the newest message in view.
   useEffect(() => {
     endOfChat.current?.scrollIntoView({ block: 'nearest' });
-  }, [entries, proposal, isBusy, isOpen]);
+  }, [entries, proposal, needsSignIn, isBusy, isOpen]);
 
   function addEntry(type: ChatEntryInterface['type'], text: string) {
     setEntries((current) => [...current, { type, text }]);
   }
 
-  function showAnswer({ session_id, reply, proposal, outcome }: AgentAnswerInterface) {
+  function showAnswer(answer: AgentAnswerInterface) {
+    const { session_id, reply, proposal, outcome } = answer;
     setSessionId(session_id);
+    setNeedsSignIn(answer.needs_sign_in);
     setProposal(proposal);
     if (outcome) {
       addEntry(outcome.is_successful ? 'success' : 'error', outcome.message);
@@ -96,7 +101,7 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
   }
 
   async function handleDecision(isApproved: boolean) {
-    if (!proposal || !sessionId) {
+    if (!proposal || !sessionId || !accessToken) {
       return;
     }
     await waitForAnswer(decideAgentProposal(sessionId, proposal.id, isApproved, accessToken));
@@ -114,6 +119,7 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
   function startNewChat() {
     setEntries([]);
     setProposal(null);
+    setNeedsSignIn(false);
     setSessionId(null);
     messageField.current?.focus();
   }
@@ -141,8 +147,9 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
       <div className={styles.entries} role="log">
         {entries.length === 0 && (
           <p className={styles.note}>
-            Ask me to find posts, write a post, add a comment or delete one of your own posts. I
-            always ask before I change anything.
+            {accessToken
+              ? 'Ask me about our policies and posts. I can also write a post, add a comment or delete one of your own posts. I always ask before I change anything.'
+              : 'Ask me about our policies and posts. You don’t need to sign in for that, only to write, comment or delete.'}
           </p>
         )}
         {entries.map((entry, index) =>
@@ -159,6 +166,7 @@ export function ChatWindow({ accessToken, onBlogChange }: ChatWindowProps) {
         {proposal && (
           <ProposalCard proposal={proposal} isBusy={isBusy} onDecide={handleDecision} />
         )}
+        {needsSignIn && !isBusy && <ChatSignIn />}
         {isBusy && <StatusMessage type="loading">Working on it…</StatusMessage>}
         <div ref={endOfChat} />
       </div>

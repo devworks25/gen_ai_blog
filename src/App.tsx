@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
-import { ChatSignIn } from './components/ChatWindow/ChatSignIn';
 import { ChatWindow } from './components/ChatWindow/ChatWindow';
 import { NavigationBar } from './components/NavigationBar/NavigationBar';
 import { useAuth } from './hooks/useAuth';
@@ -41,15 +40,11 @@ export function App() {
         </Routes>
       </main>
       {/* The key starts a new chat after another sign-in, so nobody sees an old conversation. */}
-      {userSession ? (
-        <ChatWindow
-          key={userSession.accessToken}
-          accessToken={userSession.accessToken}
-          onBlogChange={() => setAgentChanges((current) => current + 1)}
-        />
-      ) : (
-        <ChatSignIn />
-      )}
+      <ChatWindow
+        key={userSession?.accessToken}
+        accessToken={userSession?.accessToken ?? null}
+        onBlogChange={() => setAgentChanges((current) => current + 1)}
+      />
     </>
   );
 }
