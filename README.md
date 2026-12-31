@@ -2,7 +2,7 @@
 
 A blog website built with React, TypeScript and SCSS. It uses the API of the `genai_blog` project. Everyone can read and search posts. Users can also write posts and comments. Both wait until a post moderator approves them. Post moderators approve or delete posts and comments, and answer readers.
 
-Before you change the code, read [Working in this project](skills.md), the short guide for developers and AI assistants.
+The rules and the common tasks of this project are in its [skills](.claude/skills) for Claude Code.
 
 ## Run it on your computer
 
