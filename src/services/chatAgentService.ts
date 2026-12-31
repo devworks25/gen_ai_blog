@@ -1,4 +1,4 @@
-// All requests of the chat window. They go to the AI agents in the fast_api_blog_mcp project,
+// All requests of the chat window. They go to the AI agents in the genai_blog_mcp project,
 // which read and change the blog only through its MCP tools. The web server passes them on.
 
 import type { AgentAnswerInterface } from '../types/chatAgent.types';

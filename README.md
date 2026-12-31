@@ -1,14 +1,14 @@
 # FastAPI Blog UI
 
-A blog website built with React, TypeScript and SCSS. It uses the API of the `fastapi_blog` project. Everyone can read and search posts. Users can also write posts and comments. Both wait until a post moderator approves them. Post moderators approve or delete posts and comments, and answer readers.
+A blog website built with React, TypeScript and SCSS. It uses the API of the `genai_blog` project. Everyone can read and search posts. Users can also write posts and comments. Both wait until a post moderator approves them. Post moderators approve or delete posts and comments, and answer readers.
 
 ## Run it on your computer
 
-You need Docker and the `fastapi_blog` backend.
+You need Docker and the `genai_blog` backend.
 
 ### 1. Allow the website in the backend
 
-In the `.env` file of `fastapi_blog`, set these two values. Keep the rest as it is.
+In the `.env` file of `genai_blog`, set these two values. Keep the rest as it is.
 
 ```bash
 # Lets the browser load posts from the React app (CORS)
@@ -32,7 +32,7 @@ http://localhost:5173/auth/admin/callback
 ### 3. Start the backend
 
 ```bash
-cd fastapi_blog
+cd genai_blog
 docker compose up -d --build
 ```
 
@@ -41,7 +41,7 @@ For a new database, also create the tables: `docker compose exec fastapi alembic
 ### 4. Start the website
 
 ```bash
-cd fastapi_blog_ui
+cd genai_blog_ui
 cp .env.example .env   # only the first time
 docker compose up -d --build
 ```
@@ -71,6 +71,7 @@ npm run dev
 
 | Variable in `.env` | Meaning |
 |---|---|
+| `APP_NAME` | Name of the project and its container in Docker |
 | `VITE_API_BASE_URL` | Address of the FastAPI backend, as the browser sees it |
 | `WEBSITE_PORT` | Port of the website. Okta and the backend's `.env` know it, too. |
 | `AGENTS_URL` | Address of the chat's AI agents, for `npm run dev` |
@@ -108,7 +109,7 @@ npm install -D sass
 The layout follows the article "Recommended Industry-Standard React.js Folder Structure". Folders that this app doesn't need, such as `features`, `store` and `assets`, are left out.
 
 ```text
-fastapi_blog_ui/
+genai_blog_ui/
 ├── index.html               The page that React fills
 ├── vite.config.ts           Development server, including the sign-in proxy
 ├── Dockerfile               Builds the website and puts it in a small web server
@@ -154,7 +155,7 @@ fastapi_blog_ui/
 The backend stays in its own project:
 
 ```text
-fastapi_blog/app/
+genai_blog/app/
 ├── main.py            Creates the FastAPI app
 ├── config.py          Reads the .env file
 ├── middleware.py      CORS and security headers
@@ -281,7 +282,7 @@ Every error has the same format. `details` is only there when a field is invalid
 
 ## The chat window
 
-Everyone sees the button **Ask the assistant** on every page. Anyone can ask about the policies and the published posts without signing in, up to the limits set in the `fast_api_blog_mcp` project. Post moderators ask as visitors, too. After signing in, users and agents can also let the AI write a post, add a comment and delete their own posts. A visitor who asks for that gets a login button. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `/agents` addresses above. The web server passes them on to the `fast_api_blog_mcp` project at port 8100, where the AI agents use the blog through the MCP tools. Its `docs/chat-agents.md` explains the setup.
+Everyone sees the button **Ask the assistant** on every page. Anyone can ask about the policies and the published posts without signing in, up to the limits set in the `genai_blog_mcp` project. Post moderators ask as visitors, too. After signing in, users and agents can also let the AI write a post, add a comment and delete their own posts. A visitor who asks for that gets a login button. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `/agents` addresses above. The web server passes them on to the `genai_blog_mcp` project at port 8100, where the AI agents use the blog through the MCP tools. Its `docs/chat-agents.md` explains the setup.
 
 Pictures in the chat are shown as text, because loading one could send private text to another website.
 

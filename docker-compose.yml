@@ -1,5 +1,5 @@
 # Every value comes from .env. ${NAME:?} is required: Docker Compose stops if it is missing.
-name: fastapi-blog-ui
+name: ${APP_NAME:?}
 
 services:
   website:
@@ -7,7 +7,7 @@ services:
       context: .
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:?}
-    container_name: fastapi-blog-ui
+    container_name: ${APP_NAME:?}
     ports:
       - "${PUBLISH_HOST:?}:${WEBSITE_PORT:?}:${WEBSITE_PORT:?}"
     environment:
