@@ -30,6 +30,25 @@ $window-shadow: 0 0.5rem 2rem rgba($color-text, 0.18);
   }
 }
 
+.signIn {
+  position: fixed;
+  right: $space-medium;
+  bottom: $space-medium;
+  z-index: 1;
+  display: grid;
+  gap: $space-medium;
+  width: min(22rem, calc(100% - 2 * #{$space-medium}));
+  padding: $space-medium;
+  border: 1px solid $color-line;
+  border-radius: $border-radius;
+  background: $color-surface;
+  box-shadow: $window-shadow;
+
+  h2 {
+    font-size: 1.15rem;
+  }
+}
+
 .header {
   display: flex;
   align-items: center;

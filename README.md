@@ -261,7 +261,7 @@ Every error has the same format. `details` is only there when a field is invalid
 
 ## The chat window
 
-Signed-in users and agents see the button **Ask the assistant** on every page. The AI can find and read posts, write a post, add a comment and delete the person's own posts. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `chat-agent` addresses above. The backend's agent then uses the blog through the MCP gateway. The backend's `doc/chat-agent.md` explains the setup.
+Everyone sees the button **Ask the assistant** on every page. Users and agents can chat after signing in; for others, it explains how to sign in. The AI can find and read posts, write a post, add a comment and delete the person's own posts. It shows every change with buttons first, and nothing happens until the person approves it. The chat sends its messages only to the two `chat-agent` addresses above. The backend's agent then uses the blog through the MCP gateway. The backend's `doc/chat-agent.md` explains the setup.
 
 Pictures in the chat are shown as text, because loading one could send private text to another website.
 
