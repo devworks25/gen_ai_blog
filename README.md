@@ -4,7 +4,7 @@ A blog website built with React, TypeScript and SCSS. It uses the API of the `fa
 
 ## Run it on your computer
 
-You need Node.js 22.22 or newer (check with `node -v`) and the `fastapi_blog` backend.
+You need Docker and the `fastapi_blog` backend.
 
 ### 1. Allow the website in the backend
 
@@ -42,12 +42,23 @@ For a new database, also create the tables: `docker compose exec fastapi alembic
 
 ```bash
 cd fastapi_blog_ui
-cp .env.example .env
+cp .env.example .env   # only the first time
+docker compose up -d --build
+```
+
+Then open http://localhost:5173. Run the same command again after changing the code or `.env`. `docker compose down` stops the website.
+
+### While you change the code
+
+The development server shows every change at once. It needs Node.js 22.22 or newer (check with `node -v`) and uses the same port, so stop the container first.
+
+```bash
+docker compose down
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. `cp` and `npm install` are only needed once; after that, `npm run dev` is enough.
+`npm install` is only needed once.
 
 ### Other commands
 
@@ -60,7 +71,13 @@ Then open http://localhost:5173. `cp` and `npm install` are only needed once; af
 
 | Variable in `.env` | Meaning |
 |---|---|
-| `VITE_API_BASE_URL` | Address of the FastAPI backend, without a slash at the end |
+| `VITE_API_BASE_URL` | Address of the FastAPI backend, as the browser sees it |
+| `WEBSITE_PORT` | Port of the website. Okta and the backend's `.env` know it, too. |
+| `AGENTS_URL` | Address of the chat's AI agents, for `npm run dev` |
+| `DOCKER_API_URL`, `DOCKER_AGENTS_URL` | The backend and the agents, as seen from inside the container |
+| `PUBLISH_HOST` | Who can open the container's website. `127.0.0.1` means only this computer. |
+
+All are required, and addresses have no slash at the end. If one is missing, the start stops with a message that names it.
 
 Everything that starts with `VITE_` is visible in the browser, so never put a secret here.
 
@@ -94,6 +111,9 @@ The layout follows the article "Recommended Industry-Standard React.js Folder St
 fastapi_blog_ui/
 ├── index.html               The page that React fills
 ├── vite.config.ts           Development server, including the sign-in proxy
+├── Dockerfile               Builds the website and puts it in a small web server
+├── docker-compose.yml       Starts the container with the settings from .env
+├── nginx.conf               The container's web server, with the same sign-in proxy
 ├── .env / .env.example      Address of the backend
 ├── public/favicon.svg       Icon in the browser tab and top menu
 └── src/
@@ -275,7 +295,7 @@ The website has three logins:
 
 All work the same way. In the addresses below, `<role>` is `user`, `agent` or `admin`.
 
-1. The login button opens `/auth/<role>/login?redirect=true`. The development server passes this on to FastAPI, which sends the browser to Okta.
+1. The login button opens `/auth/<role>/login?redirect=true`. The web server (nginx in Docker, or Vite during development) passes this on to FastAPI, which sends the browser to Okta.
 2. After the password, Okta opens `/auth/<role>/callback` with a one-time code. That is a page of this app.
 3. The page gives the code to FastAPI and receives an access token.
 4. The token stays in `sessionStorage` until the tab is closed or the token expires. Every request that needs a sign-in sends it.
@@ -292,8 +312,12 @@ New users create their account in Okta's form on `/signup`. The page loads the f
 | Okta says the `redirect_uri` is wrong | Compare the address in Okta with step 2. Every character must match. |
 | "This sign-in is no longer valid" | Start again from http://localhost:5173, not from port 8000. |
 | "The form can't be shown here right now" on `/signup` | Check the settings for the form in step 10 of the backend's `doc/okta-setup.md`. The browser's console shows Okta's reason. |
-| Port 5173 is in use | Stop the other program. The port is fixed because Okta knows it. |
+| Port 5173 is in use, or changes don't appear | The container and `npm run dev` may both be running. Stop one of them. The port is fixed because Okta knows it. |
 
 ## Before you put it online
 
-`npm run dev` is only for your own computer. On a real server, your web server must do two things that Vite does here: open `index.html` for every page address, and pass the login addresses (`/auth/user/login`, `/auth/user/signup`, `/auth/agent/login` and `/auth/admin/login`) and the JSON requests to the callback addresses on to FastAPI, as in `vite.config.ts`.
+The container is set up for your own computer. On a real server, also:
+
+- build with the public address of the API in `VITE_API_BASE_URL`
+- change the address of FastAPI in `nginx.conf`
+- use HTTPS, and change `BASE_URL`, `ALLOWED_ORIGINS` and the addresses in Okta to match
