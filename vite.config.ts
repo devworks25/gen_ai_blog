@@ -5,6 +5,8 @@ export default defineConfig(({ mode }) => {
   // Vite doesn't load .env for this file by itself, so we ask for it.
   const environment = loadEnv(mode, process.cwd());
   const apiBaseUrl = environment.VITE_API_BASE_URL;
+  // The MCP project with the chat's AI agents.
+  const agentsUrl = 'http://127.0.0.1:8100';
 
   // Okta sends the browser to this address, which must open our React page.
   // The page then requests the same address as JSON, and that goes to FastAPI.
@@ -23,6 +25,7 @@ export default defineConfig(({ mode }) => {
       // Signing in uses a cookie that belongs to this address, so these requests go through
       // the React dev server. All other requests go to FastAPI directly.
       proxy: {
+        '/agents': agentsUrl,
         '/auth/user/login': apiBaseUrl,
         '/auth/user/signup': apiBaseUrl,
         '/auth/user/callback': callbackProxy,

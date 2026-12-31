@@ -1,8 +1,8 @@
-// All requests of the chat window. The backend's agent does the work, and it reads and
-// changes the blog only through the MCP gateway.
+// All requests of the chat window. They go to the AI agents in the fast_api_blog_mcp project,
+// which read and change the blog only through its MCP tools. The web server passes them on.
 
 import type { AgentAnswerInterface } from '../types/chatAgent.types';
-import { sendApiRequest } from './apiClient';
+import { sendJsonRequest } from './apiClient';
 
 const OPEN_CHAT_KEY = 'blog-open-chat';
 
@@ -24,7 +24,7 @@ export function sendAgentMessage(
   sessionId: string | null,
   accessToken: string,
 ): Promise<AgentAnswerInterface> {
-  return sendApiRequest('/chat-agent/messages', {
+  return sendJsonRequest('/agents/messages', {
     method: 'POST',
     body: { text, session_id: sessionId },
     accessToken,
@@ -38,7 +38,7 @@ export function decideAgentProposal(
   isApproved: boolean,
   accessToken: string,
 ): Promise<AgentAnswerInterface> {
-  return sendApiRequest('/chat-agent/decision', {
+  return sendJsonRequest('/agents/decision', {
     method: 'POST',
     body: { session_id: sessionId, proposal_id: proposalId, is_approved: isApproved },
     accessToken,
