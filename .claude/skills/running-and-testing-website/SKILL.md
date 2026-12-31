@@ -1,6 +1,6 @@
 ---
 name: running-and-testing-website
-description: Gives the commands to start, build and check genai_blog_ui, the blog's React website, with Docker or the development server, and fixes for common problems. Use when starting the website, before committing a change, or when it shows an old version or an error.
+description: Starts, builds and checks genai_blog_ui, the blog's React website, with Docker or npm run dev. Use when the user asks to run or restart the website or UI, before committing a website change, or when localhost:5173 shows an old version, "not found" or an error.
 ---
 
 # Run and test the website
@@ -32,6 +32,8 @@ There are no automated tests. Run these two, then try the change in the browser,
 npm run lint
 npm run build
 ```
+
+If one reports a problem, fix it and run both again until they pass.
 
 ## Problems
 

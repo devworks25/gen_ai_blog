@@ -1,6 +1,6 @@
 ---
 name: adding-website-pages
-description: Explains how to add or change a page or component of the blog's React website in genai_blog_ui, load data from the blog API and pass new addresses through the web server. Use when the website should show something new or call another endpoint.
+description: Adds or changes a page, component, form or menu link of the blog's React website in genai_blog_ui, and loads its data from the blog API. Use when the user asks for a new page or button, wants the website to show or send something new, or needs a new login address passed on.
 ---
 
 # Add a page

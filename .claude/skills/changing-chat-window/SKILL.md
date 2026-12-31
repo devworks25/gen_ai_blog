@@ -1,6 +1,6 @@
 ---
 name: changing-chat-window
-description: Explains how to change the chat window of the blog's website in genai_blog_ui, including the cards that ask a person to approve a change. Use when changing how the chat looks or behaves, or when the AI agents get a new action.
+description: Changes the look and behavior of the chat window in genai_blog_ui, including the cards that ask a person to approve a change. Use when the user asks about the chat button, its texts, buttons or layout, or when the agents get a new action that needs approval. For what the AI says or does, use changing-chat-agents instead.
 ---
 
 # Change the chat window

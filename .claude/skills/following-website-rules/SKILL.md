@@ -1,6 +1,6 @@
 ---
 name: following-website-rules
-description: Gives the coding rules, folder structure and settings of genai_blog_ui, the blog's React website. Use before writing, changing or reviewing any TypeScript, React or SCSS code there, and when adding or changing a setting in .env.
+description: Gives the coding rules, folder structure and settings of genai_blog_ui, the blog's React website. Use before writing, changing or reviewing TypeScript, React or SCSS code there, when asked where something belongs or how to name it, and when adding a setting, port or address to the website's .env.
 ---
 
 # Website rules
