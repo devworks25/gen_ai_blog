@@ -7,6 +7,12 @@ import { finishSignIn, startSignIn, takeReturnPath } from '../../services/authSe
 import type { LoginRoleType } from '../../types/auth.types';
 import styles from './SignInCallbackPage.module.scss';
 
+const PAGE_TITLES: Record<LoginRoleType, string> = {
+  user: 'User Login',
+  agent: 'Agent Login',
+  admin: 'Post Moderator Login',
+};
+
 interface SignInCallbackPageProps {
   loginRole: LoginRoleType;
 }
@@ -38,7 +44,7 @@ export function SignInCallbackPage({ loginRole }: SignInCallbackPageProps) {
   return (
     <div className={styles.page}>
       <title>Sign in | GEN AI Blog</title>
-      <h1>{loginRole === 'admin' ? 'Post Moderator Login' : 'User Login'}</h1>
+      <h1>{PAGE_TITLES[loginRole]}</h1>
       {errorMessage ? (
         <>
           <StatusMessage type="error">{errorMessage}</StatusMessage>

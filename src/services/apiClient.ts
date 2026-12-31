@@ -66,9 +66,9 @@ export async function sendRequest<ResponseBody>(
   return response.json();
 }
 
-/** Send a request to the blog API. The path starts after /api/v1. */
-export function sendApiRequest<ResponseBody>(
-  path: string,
+/** Send JSON or a file to a full address, optionally as the signed-in person. */
+export function sendJsonRequest<ResponseBody>(
+  url: string,
   { method = 'GET', body, accessToken }: ApiRequestOptionsInterface = {},
 ): Promise<ResponseBody> {
   const headers = new Headers();
@@ -80,11 +80,19 @@ export function sendApiRequest<ResponseBody>(
   if (accessToken) {
     headers.set('Authorization', `Bearer ${accessToken}`);
   }
-  return sendRequest<ResponseBody>(`${API_BASE_URL}/api/v1${path}`, {
+  return sendRequest<ResponseBody>(url, {
     method,
     headers,
     body: isFile || body === undefined ? body : JSON.stringify(body),
   });
+}
+
+/** Send a request to the blog API. The path starts after /api/v1. */
+export function sendApiRequest<ResponseBody>(
+  path: string,
+  options?: ApiRequestOptionsInterface,
+): Promise<ResponseBody> {
+  return sendJsonRequest<ResponseBody>(`${API_BASE_URL}/api/v1${path}`, options);
 }
 
 /** Turn any caught error into text for the reader. */

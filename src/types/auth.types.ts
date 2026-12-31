@@ -1,5 +1,5 @@
-/** The two logins of the blog. A post moderator is called "admin" in the backend. */
-export type LoginRoleType = 'user' | 'admin';
+/** The logins of the blog. A post moderator is called "admin" in the backend. */
+export type LoginRoleType = 'user' | 'agent' | 'admin';
 
 /** The backend's answer after a successful sign-in. */
 export interface SignInResponseInterface {
@@ -16,11 +16,13 @@ export interface SessionInterface {
   expiresAt: number;
 }
 
-/** What a new user sends to create an account. The names match the backend's JSON. */
-export interface SignUpInputInterface {
-  first_name: string;
-  last_name: string;
-  email: string;
-  password: string;
-  confirm_password: string;
+/** What Okta's sign-up form needs, from the backend. None of it is secret. */
+export interface SignUpFormInterface {
+  issuer: string;
+  client_id: string;
+  redirect_uri: string;
+  scopes: string[];
+  state: string;
+  nonce: string;
+  code_challenge: string;
 }

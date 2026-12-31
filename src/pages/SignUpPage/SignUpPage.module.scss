@@ -11,31 +11,19 @@
 }
 
 .form {
-  display: grid;
-  gap: $space-medium;
   margin-top: $space-large;
 
-  label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-weight: 600;
-  }
-
-  input {
-    @include text-field;
-    display: block;
-
-    &[aria-invalid='true'] {
-      border-color: $color-danger;
-    }
+  // Okta's form brings its own frame and margins. Ours fit the page better.
+  :global(#okta-sign-in.auth-container.main-container) {
+    width: 100%;
+    margin: 0;
+    border-color: $color-line;
+    box-shadow: none;
+    font-family: $font-interface;
   }
 }
 
-.fieldError {
-  color: $color-danger;
-}
-
-.mainButton {
-  @include button;
-  justify-self: start;
+.otherButton {
+  @include button-outline;
+  margin-top: $space-medium;
 }

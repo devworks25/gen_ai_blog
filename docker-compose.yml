@@ -1,0 +1,20 @@
+# Every value comes from .env. ${NAME:?} is required: Docker Compose stops if it is missing.
+name: ${APP_NAME:?}
+
+services:
+  website:
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:?}
+    container_name: ${APP_NAME:?}
+    ports:
+      - "${PUBLISH_HOST:?}:${WEBSITE_PORT:?}:${WEBSITE_PORT:?}"
+    environment:
+      WEBSITE_PORT: ${WEBSITE_PORT:?}
+      DOCKER_API_URL: ${DOCKER_API_URL:?}
+      DOCKER_AGENTS_URL: ${DOCKER_AGENTS_URL:?}
+    extra_hosts:
+      # Docker's name for this computer, where the API and the agents run in their own containers.
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
